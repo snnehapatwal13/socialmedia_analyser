@@ -31,8 +31,9 @@ GLOBAL_CSS = """<style>
 /* ── Google Font ─────────────────────────────────────────────────── */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-/* ── Design tokens ───────────────────────────────────────────────── */
+/* ── Force light mode at root level ──────────────────────────────── */
 :root {
+  color-scheme: light !important;
   --primary:      #6C4CF1;
   --primary-lite: #EDE9FE;
   --secondary:    #A78BFA;
@@ -52,7 +53,13 @@ GLOBAL_CSS = """<style>
 }
 
 /* ── Base ────────────────────────────────────────────────────────── */
-html, body, [class*="css"] {
+html, body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  background: #F8F9FC !important;
+  color: #1F2937 !important;
+  color-scheme: light !important;
+}
+[class*="css"] {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 #MainMenu, footer, header { visibility: hidden; }
@@ -71,7 +78,7 @@ html, body, [class*="css"] {
   background: #F8F9FC !important;
   color: #1F2937 !important;
 }
-/* Force all text in main content area to be dark */
+/* Force ALL text in main content area to be dark — !important needed */
 [data-testid="stMain"] p,
 [data-testid="stMain"] span,
 [data-testid="stMain"] div,
@@ -80,8 +87,15 @@ html, body, [class*="css"] {
 [data-testid="stMain"] h2,
 [data-testid="stMain"] h3,
 [data-testid="stMain"] h4,
-[data-testid="stMain"] li {
-  color: #1F2937;
+[data-testid="stMain"] li,
+[data-testid="stMain"] code,
+[data-testid="stMain"] small {
+  color: #1F2937 !important;
+}
+/* Soften secondary text back */
+[data-testid="stMain"] [data-testid="stCaptionContainer"],
+[data-testid="stMain"] small {
+  color: #6B7280 !important;
 }
 
 /* Ensure all sidebar text visible */
